@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXAGYM — Ultra Smart Fitness Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" /> -->
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Russo+One&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- SCANLINE OVERLAY -->
+  <div class="scanline-overlay"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">NEXA<span class="logo-accent">GYM</span></span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero" class="nav-link active" data-section="hero">HOME</a>
+      <a href="#features" class="nav-link" data-section="features">FEATURES</a>
+      <a href="#ai-section" class="nav-link" data-section="ai">AI SUITE</a>
+      <a href="#dashboard" class="nav-link" data-section="dashboard">DASHBOARD</a>
+      <a href="#gamification" class="nav-link" data-section="gamification">ARENA</a>
+      <a href="#pricing" class="nav-link" data-section="pricing">PLANS</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="openModal('loginModal')">LOGIN</button>
+      <button class="btn-primary" onclick="openModal('signupModal')">JOIN NOW</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <canvas id="particleCanvas"></canvas>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>NEXT-GEN FITNESS OPERATING SYSTEM</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line" data-text="TRAIN">TRAIN</span>
+        <span class="title-line accent" data-text="SMARTER">SMARTER</span>
+        <span class="title-line" data-text="EVOLVE">EVOLVE</span>
+      </h1>
+      <p class="hero-sub">AI-powered gym management where every rep, meal, and milestone is tracked, optimized, and gamified into your ultimate transformation.</p>
+      <div class="hero-cta">
+        <button class="btn-primary btn-xl" onclick="openModal('signupModal')">
+          <span>START YOUR JOURNEY</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-outline btn-xl" onclick="scrollToSection('features')">
+          <span>EXPLORE FEATURES</span>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-target="12400">0</span>
+          <span class="stat-label">ACTIVE MEMBERS</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="98">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">GOAL ACHIEVED</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-target="47">0</span>
+          <span class="stat-label">AI TRAINERS</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="body-scan-ring ring-1"></div>
+      <div class="body-scan-ring ring-2"></div>
+      <div class="body-scan-ring ring-3"></div>
+      <div class="body-scan-center">
+        <div class="human-silhouette">
+          <div class="scan-line"></div>
+          <svg class="body-svg" viewBox="0 0 120 260" xmlns="http://www.w3.org/2000/svg">
+            <!-- Head -->
+            <ellipse cx="60" cy="28" rx="18" ry="20" fill="none" stroke="var(--cyan)" stroke-width="1.5" opacity="0.8"/>
+            <!-- Neck -->
+            <rect x="54" y="46" width="12" height="12" rx="2" fill="none" stroke="var(--cyan)" stroke-width="1.5" opacity="0.7"/>
+            <!-- Torso -->
+            <path d="M30 58 Q25 90 28 130 L92 130 Q95 90 90 58 Z" fill="none" stroke="var(--cyan)" stroke-width="1.5" opacity="0.8"/>
+            <!-- Left Arm -->
+            <path d="M30 62 Q10 80 8 120 Q8 132 16 136 Q22 138 24 126 Q26 100 38 80" fill="none" stroke="var(--cyan)" stroke-width="1.5" opacity="0.7"/>
+            <!-- Right Arm -->
+            <path d="M90 62 Q110 80 112 120 Q112 132 104 136 Q98 138 96 126 Q94 100 82 80" fill="none" stroke="var(--cyan)" stroke-width="1.5" opacity="0.7"/>
+            <!-- Left Leg -->
+            <path d="M46 130 Q40 170 38 210 Q37 230 46 232 Q54 234 56 214 Q58 180 58 148" fill="none" stroke="var(--cyan)" stroke-width="1.5" opacity="0.7"/>
+            <!-- Right Leg -->
+            <path d="M74 130 Q80 170 82 210 Q83 230 74 232 Q66 234 64 214 Q62 180 62 148" fill="none" stroke="var(--cyan)" stroke-width="1.5" opacity="0.7"/>
+            <!-- Body fat % indicator -->
+            <text x="60" y="90" text-anchor="middle" font-family="Orbitron" font-size="10" fill="var(--orange)" opacity="0.9">12.4%</text>
+            <text x="60" y="104" text-anchor="middle" font-family="Rajdhani" font-size="7" fill="var(--cyan)" opacity="0.7">BODY FAT</text>
+            <!-- Data points -->
+            <circle cx="60" cy="28" r="2" fill="var(--orange)" opacity="0.9"/>
+            <circle cx="60" cy="90" r="2" fill="var(--orange)" opacity="0.5"/>
+            <circle cx="38" cy="100" r="2" fill="var(--cyan)" opacity="0.7"/>
+            <circle cx="82" cy="100" r="2" fill="var(--cyan)" opacity="0.7"/>
+            <circle cx="46" cy="175" r="2" fill="var(--cyan)" opacity="0.7"/>
+            <circle cx="74" cy="175" r="2" fill="var(--cyan)" opacity="0.7"/>
+          </svg>
+          <!-- Floating data tags -->
+          <div class="data-tag tag-bmi" style="top:8%;left:-70px">BMI 21.3 ✓</div>
+          <div class="data-tag tag-muscle" style="top:30%;right:-80px">MUSCLE 62%</div>
+          <div class="data-tag tag-heart" style="top:50%;left:-75px">HR 72bpm</div>
+          <div class="data-tag tag-cal" style="bottom:20%;right:-90px">2,340 KCAL</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span class="scroll-text">SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section class="features-section" id="features">
+    <div class="section-header">
+      <div class="section-tag">CORE FEATURES</div>
+      <h2 class="section-title">EVERYTHING YOU <span class="accent">NEED</span></h2>
+      <p class="section-sub">A complete ecosystem built around your performance</p>
+    </div>
+
+    <div class="features-grid">
+      <!-- Feature 1: Face Recognition -->
+      <div class="feature-card card-wide" data-aos="fade-up">
+        <div class="card-glow glow-cyan"></div>
+        <div class="card-icon">⬡</div>
+        <div class="card-content">
+          <h3>FACE RECOGNITION ENTRY</h3>
+          <p>Walk in — no card, no PIN. Our computer vision system recognizes you in under 0.3 seconds. Seamless, contactless, futuristic.</p>
+          <div class="feature-badge">LIVE</div>
+        </div>
+        <div class="face-scan-demo">
+          <div class="face-frame">
+            <div class="face-corner tl"></div>
+            <div class="face-corner tr"></div>
+            <div class="face-corner bl"></div>
+            <div class="face-corner br"></div>
+            <div class="face-scan-anim"></div>
+            <div class="face-dots">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+            <div class="face-status">RECOGNIZED ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature 2: Smart Profile -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-glow glow-orange"></div>
+        <div class="card-icon">◈</div>
+        <h3>SMART FITNESS PROFILE</h3>
+        <p>Auto-tracks weight, BMI, body fat %, muscle mass. Generates transformation timelines powered by AI prediction models.</p>
+        <div class="mini-chart">
+          <svg viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+            <polyline points="0,50 25,42 50,38 75,30 100,25 125,20 150,14 175,8 200,5"
+              fill="none" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="300" stroke-dashoffset="300" class="chart-line-anim"/>
+            <polyline points="0,50 25,42 50,38 75,30 100,25 125,20 150,14 175,8 200,5"
+              fill="none" stroke="var(--orange)" stroke-width="1" opacity="0.3"/>
+          </svg>
+          <span class="chart-label">PROGRESS CURVE</span>
+        </div>
+      </div>
+
+      <!-- Feature 3: Smart Subscription -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="card-glow glow-cyan"></div>
+        <div class="card-icon">◉</div>
+        <h3>DYNAMIC SUBSCRIPTION ENGINE</h3>
+        <p>Peak/off-peak pricing, membership pause, family plans, and AI-powered loyalty discounts that reward consistency.</p>
+        <div class="price-tags">
+          <span class="price-tag peak">PEAK ₹199/day</span>
+          <span class="price-tag offpeak">OFF-PEAK ₹99/day</span>
+        </div>
+      </div>
+
+      <!-- Feature 4: Booking -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-glow glow-orange"></div>
+        <div class="card-icon">▦</div>
+        <h3>SMART BOOKING SYSTEM</h3>
+        <p>Book trainers, slots, equipment in real-time. Auto-waitlist fills cancelled slots instantly. Zero wasted time.</p>
+        <div class="booking-slots">
+          <div class="slot booked">6AM</div>
+          <div class="slot available">7AM</div>
+          <div class="slot booked">8AM</div>
+          <div class="slot available">9AM</div>
+          <div class="slot waitlist">10AM</div>
+          <div class="slot available">11AM</div>
+        </div>
+      </div>
+
+      <!-- Feature 5: IoT Equipment -->
+      <div class="feature-card card-wide" data-aos="fade-up" data-aos-delay="250">
+        <div class="card-glow glow-orange"></div>
+        <div class="card-icon">⬡</div>
+        <div class="card-content">
+          <h3>IoT EQUIPMENT TRACKING</h3>
+          <p>Smart machines track reps, weight lifted, and form consistency. Workouts auto-log — no manual entry ever again.</p>
+          <div class="iot-stats">
+            <div class="iot-stat"><span class="iot-val">24</span><span class="iot-key">REPS</span></div>
+            <div class="iot-stat"><span class="iot-val">80kg</span><span class="iot-key">WEIGHT</span></div>
+            <div class="iot-stat"><span class="iot-val">97%</span><span class="iot-key">FORM</span></div>
+            <div class="iot-stat"><span class="iot-val">342</span><span class="iot-key">KCAL</span></div>
+          </div>
+        </div>
+        <div class="iot-visual">
+          <div class="iot-ring"></div>
+          <div class="iot-icon">🏋️</div>
+          <div class="iot-pulse"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AI SUITE SECTION ===== -->
+  <section class="ai-section" id="ai-section">
+    <div class="section-header">
+      <div class="section-tag">INTELLIGENCE LAYER</div>
+      <h2 class="section-title">AI <span class="accent">SUITE</span></h2>
+      <p class="section-sub">Your personal AI fitness scientist, nutritionist, and coach — all in one</p>
+    </div>
+
+    <div class="ai-tabs">
+      <button class="ai-tab active" data-tab="workout">🧠 AI WORKOUT</button>
+      <button class="ai-tab" data-tab="diet">🍽️ AI DIET</button>
+      <button class="ai-tab" data-tab="mood">😤 MOOD ADAPT</button>
+      <button class="ai-tab" data-tab="posture">📷 POSTURE AI</button>
+      <button class="ai-tab" data-tab="predict">📊 PREDICTIONS</button>
+    </div>
+
+    <!-- AI Workout Generator -->
+    <div class="ai-panel active" id="panel-workout">
+      <div class="ai-panel-left">
+        <h3 class="panel-title">AI WORKOUT GENERATOR</h3>
+        <p class="panel-desc">Input your goal, time, and injuries — get a scientifically-structured progressive overload plan.</p>
+        <div class="ai-form">
+          <div class="form-group">
+            <label>FITNESS GOAL</label>
+            <div class="option-pills">
+              <button class="pill active" onclick="selectPill(this)">FAT LOSS</button>
+              <button class="pill" onclick="selectPill(this)">MUSCLE GAIN</button>
+              <button class="pill" onclick="selectPill(this)">ENDURANCE</button>
+              <button class="pill" onclick="selectPill(this)">FLEXIBILITY</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>AVAILABLE TIME</label>
+            <div class="slider-wrapper">
+              <input type="range" min="20" max="120" value="60" id="timeSlider" oninput="updateSlider(this,'timeVal','min')"/>
+              <span id="timeVal" class="slider-val">60 min</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>INJURIES / LIMITATIONS</label>
+            <div class="option-pills">
+              <button class="pill" onclick="selectPill(this)">NONE</button>
+              <button class="pill" onclick="selectPill(this)">KNEE</button>
+              <button class="pill" onclick="selectPill(this)">SHOULDER</button>
+              <button class="pill" onclick="selectPill(this)">BACK</button>
+            </div>
+          </div>
+          <button class="btn-primary btn-generate" onclick="generateWorkout()">
+            <span id="genBtnText">⚡ GENERATE MY PLAN</span>
+          </button>
+        </div>
+      </div>
+      <div class="ai-panel-right">
+        <div class="workout-plan-output" id="workoutOutput">
+          <div class="plan-placeholder">
+            <div class="placeholder-icon">⬡</div>
+            <p>Generate your personalized plan to see it here</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Diet Planner -->
+    <div class="ai-panel" id="panel-diet">
+      <div class="ai-panel-left">
+        <h3 class="panel-title">🍽️ AI DIET PLANNER</h3>
+        <p class="panel-desc">Vegetarian-first nutrition plans. Paneer, tofu, dal — real food, optimized macros.</p>
+        <div class="ai-form">
+          <div class="form-group">
+            <label>DIET PREFERENCE</label>
+            <div class="option-pills">
+              <button class="pill active" onclick="selectPill(this)">VEGETARIAN 🥦</button>
+              <button class="pill" onclick="selectPill(this)">VEGAN 🌱</button>
+              <button class="pill" onclick="selectPill(this)">NON-VEG 🍗</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>CALORIC GOAL</label>
+            <div class="slider-wrapper">
+              <input type="range" min="1200" max="4000" value="2200" id="calSlider" oninput="updateSlider(this,'calVal','kcal')"/>
+              <span id="calVal" class="slider-val">2200 kcal</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>PROTEIN TARGET</label>
+            <div class="slider-wrapper">
+              <input type="range" min="50" max="200" value="120" id="proteinSlider" oninput="updateSlider(this,'proteinVal','g')"/>
+              <span id="proteinVal" class="slider-val">120g</span>
+            </div>
+          </div>
+          <button class="btn-primary btn-generate" onclick="generateDiet()">🥗 BUILD DIET PLAN</button>
+        </div>
+      </div>
+      <div class="ai-panel-right">
+        <div class="diet-plan-output" id="dietOutput">
+          <div class="plan-placeholder">
+            <div class="placeholder-icon">🥦</div>
+            <p>Generate your personalized diet plan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mood Workout -->
+    <div class="ai-panel" id="panel-mood">
+      <div class="mood-center">
+        <h3 class="panel-title">MOOD-BASED TRAINING</h3>
+        <p class="panel-desc">Your energy levels change. Your workout should too.</p>
+        <div class="mood-grid">
+          <div class="mood-card" onclick="selectMood(this,'LOW')" data-mood="LOW">
+            <span class="mood-emoji">😴</span>
+            <span class="mood-name">LOW ENERGY</span>
+            <span class="mood-desc">Light stretching, yoga, mobility</span>
+          </div>
+          <div class="mood-card" onclick="selectMood(this,'MED')" data-mood="MED">
+            <span class="mood-emoji">😐</span>
+            <span class="mood-name">MODERATE</span>
+            <span class="mood-desc">Steady cardio + moderate weights</span>
+          </div>
+          <div class="mood-card" onclick="selectMood(this,'HIGH')" data-mood="HIGH">
+            <span class="mood-emoji">🔥</span>
+            <span class="mood-name">HIGH ENERGY</span>
+            <span class="mood-desc">HIIT + heavy lifting + sprints</span>
+          </div>
+          <div class="mood-card" onclick="selectMood(this,'STRESS')" data-mood="STRESS">
+            <span class="mood-emoji">😤</span>
+            <span class="mood-name">STRESSED</span>
+            <span class="mood-desc">Boxing, heavy bag, cathartic</span>
+          </div>
+        </div>
+        <div class="mood-output" id="moodOutput"></div>
+      </div>
+    </div>
+
+    <!-- Posture AI -->
+    <div class="ai-panel" id="panel-posture">
+      <div class="posture-demo">
+        <h3 class="panel-title">📷 REAL-TIME POSTURE DETECTION</h3>
+        <p class="panel-desc">Our computer vision model analyzes your form in real-time via webcam or phone camera.</p>
+        <div class="posture-visual">
+          <div class="camera-frame">
+            <div class="camera-corner ctla"></div>
+            <div class="camera-corner ctra"></div>
+            <div class="camera-corner cbla"></div>
+            <div class="camera-corner cbra"></div>
+            <div class="skeleton-overlay">
+              <!-- Skeleton animation points -->
+              <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" class="skeleton-svg">
+                <!-- Head -->
+                <circle cx="100" cy="30" r="18" fill="none" stroke="var(--cyan)" stroke-width="1.5" class="skel-node"/>
+                <!-- Spine -->
+                <line x1="100" y1="48" x2="100" y2="160" stroke="var(--cyan)" stroke-width="1.5" class="skel-line"/>
+                <!-- Shoulders -->
+                <line x1="100" y1="70" x2="40" y2="100" stroke="var(--cyan)" stroke-width="1.5" class="skel-line"/>
+                <line x1="100" y1="70" x2="160" y2="100" stroke="var(--cyan)" stroke-width="1.5" class="skel-line"/>
+                <!-- Arms -->
+                <line x1="40" y1="100" x2="20" y2="150" stroke="var(--orange)" stroke-width="1.5" class="skel-warn"/>
+                <line x1="160" y1="100" x2="180" y2="150" stroke="var(--cyan)" stroke-width="1.5" class="skel-line"/>
+                <!-- Hips -->
+                <line x1="100" y1="160" x2="70" y2="175" stroke="var(--cyan)" stroke-width="1.5" class="skel-line"/>
+                <line x1="100" y1="160" x2="130" y2="175" stroke="var(--cyan)" stroke-width="1.5" class="skel-line"/>
+                <!-- Legs -->
+                <line x1="70" y1="175" x2="60" y2="240" stroke="var(--cyan)" stroke-width="1.5" class="skel-line"/>
+                <line x1="130" y1="175" x2="140" y2="240" stroke="var(--cyan)" stroke-width="1.5" class="skel-line"/>
+                <!-- Joints -->
+                <circle cx="40" cy="100" r="4" fill="var(--cyan)" class="joint"/>
+                <circle cx="160" cy="100" r="4" fill="var(--cyan)" class="joint"/>
+                <circle cx="20" cy="150" r="4" fill="var(--orange)" class="joint-warn"/>
+                <circle cx="180" cy="150" r="4" fill="var(--cyan)" class="joint"/>
+                <circle cx="100" cy="160" r="4" fill="var(--cyan)" class="joint"/>
+                <!-- Warning indicator -->
+                <text x="0" y="145" font-family="Rajdhani" font-size="9" fill="var(--orange)">⚠ ELBOW ANGLE</text>
+              </svg>
+            </div>
+            <div class="posture-alerts">
+              <div class="alert-item alert-warn">⚠ Left arm angle: Correct your elbow</div>
+              <div class="alert-item alert-ok">✓ Spine alignment: Perfect</div>
+              <div class="alert-item alert-ok">✓ Squat depth: Optimal</div>
+            </div>
+          </div>
+          <div class="posture-score">
+            <div class="score-ring">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="#1a1a2e" stroke-width="8"/>
+                <circle cx="50" cy="50" r="45" fill="none" stroke="var(--cyan)" stroke-width="8"
+                  stroke-dasharray="283" stroke-dashoffset="70" class="score-circle" transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="score-text">
+                <span class="score-num">75</span>
+                <span class="score-label">FORM SCORE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-top:1.5rem" onclick="simulatePosture()">▶ SIMULATE ANALYSIS</button>
+      </div>
+    </div>
+
+    <!-- Smart Predictions -->
+    <div class="ai-panel" id="panel-predict">
+      <div class="predict-center">
+        <h3 class="panel-title">📊 SMART PROGRESS PREDICTOR</h3>
+        <p class="panel-desc">AI analyzes your current pace and predicts your transformation timeline with plateau detection.</p>
+        <div class="predict-input-row">
+          <div class="predict-input-group">
+            <label>CURRENT WEIGHT (kg)</label>
+            <input type="number" class="predict-input" id="currWeight" value="82" min="40" max="200"/>
+          </div>
+          <div class="predict-input-group">
+            <label>TARGET WEIGHT (kg)</label>
+            <input type="number" class="predict-input" id="targWeight" value="72" min="40" max="200"/>
+          </div>
+          <div class="predict-input-group">
+            <label>WORKOUT DAYS/WEEK</label>
+            <input type="number" class="predict-input" id="workDays" value="5" min="1" max="7"/>
+          </div>
+          <button class="btn-primary" onclick="runPrediction()">PREDICT</button>
+        </div>
+        <div class="prediction-result" id="predResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIVE DASHBOARD ===== -->
+  <section class="dashboard-section" id="dashboard">
+    <div class="section-header">
+      <div class="section-tag">OWNER CONTROL CENTER</div>
+      <h2 class="section-title">BUSINESS <span class="accent">INTELLIGENCE</span></h2>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- Heatmap -->
+      <div class="dash-card card-heatmap">
+        <h4 class="dash-card-title">PEAK HOURS HEATMAP</h4>
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+        <div class="heatmap-legend">
+          <span class="leg-empty">LOW</span>
+          <div class="leg-gradient"></div>
+          <span class="leg-full">PEAK</span>
+        </div>
+      </div>
+
+      <!-- Revenue Chart -->
+      <div class="dash-card card-revenue">
+        <h4 class="dash-card-title">REVENUE FORECAST</h4>
+        <div class="revenue-bars" id="revenueBars"></div>
+        <div class="revenue-footer">
+          <span class="rev-label">Forecast: <span class="accent">₹4.2L</span> next month</span>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="dash-card card-kpi">
+        <h4 class="dash-card-title">LIVE KPIs</h4>
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <span class="kpi-val" id="kpiActive">--</span>
+            <span class="kpi-key">ACTIVE NOW</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-val" id="kpiChurn">--</span>
+            <span class="kpi-key">CHURN RISK</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-val" id="kpiRev">--</span>
+            <span class="kpi-key">TODAY'S REV</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-val" id="kpiNps">--</span>
+            <span class="kpi-key">NPS SCORE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Churn Alerts -->
+      <div class="dash-card card-alerts">
+        <h4 class="dash-card-title">AI ALERTS</h4>
+        <div class="alerts-list">
+          <div class="alert-row orange">
+            <span class="al-icon">⚠</span>
+            <div class="al-text">
+              <strong>Rahul S.</strong> — inactive 8 days. Send re-engagement offer.
+            </div>
+            <button class="al-btn" onclick="sendOffer('Rahul')">SEND</button>
+          </div>
+          <div class="alert-row cyan">
+            <span class="al-icon">↑</span>
+            <div class="al-text">
+              <strong>Priya M.</strong> — hitting plateau. Suggest program change.
+            </div>
+            <button class="al-btn" onclick="sendSuggestion('Priya')">SUGGEST</button>
+          </div>
+          <div class="alert-row orange">
+            <span class="al-icon">⚠</span>
+            <div class="al-text">
+              <strong>Karan D.</strong> — subscription expires in 2 days.
+            </div>
+            <button class="al-btn" onclick="sendOffer('Karan')">RENEW</button>
+          </div>
+          <div class="alert-row cyan">
+            <span class="al-icon">★</span>
+            <div class="al-text">
+              <strong>Neha T.</strong> — reached 30-day goal! Send reward.
+            </div>
+            <button class="al-btn" onclick="sendReward('Neha')">REWARD</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offer Engine -->
+      <div class="dash-card card-offer">
+        <h4 class="dash-card-title">DYNAMIC OFFER ENGINE</h4>
+        <p class="dash-card-sub">Automated retention campaigns powered by AI</p>
+        <div class="offer-rules">
+          <div class="rule-item active">
+            <span class="rule-dot"></span>
+            <span>Inactive 7+ days → 20% discount offer</span>
+          </div>
+          <div class="rule-item active">
+            <span class="rule-dot"></span>
+            <span>Birthday week → Free protein shake</span>
+          </div>
+          <div class="rule-item active">
+            <span class="rule-dot"></span>
+            <span>Milestone reached → Free PT session</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-dot inactive"></span>
+            <span>Referred 3 friends → 1 month free</span>
+          </div>
+        </div>
+        <button class="btn-outline" style="margin-top:1rem;width:100%" onclick="addRule()">+ ADD RULE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GAMIFICATION ===== -->
+  <section class="gamification-section" id="gamification">
+    <div class="section-header">
+      <div class="section-tag">THE ARENA</div>
+      <h2 class="section-title">GAMIFICATION <span class="accent">ENGINE</span></h2>
+      <p class="section-sub">Train like it's a game. Level up your body.</p>
+    </div>
+
+    <div class="game-layout">
+      <!-- XP / Level System -->
+      <div class="xp-panel">
+        <div class="player-card">
+          <div class="player-avatar">
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner">DK</div>
+            <div class="level-badge">LVL 12</div>
+          </div>
+          <div class="player-info">
+            <h3 class="player-name">DHAIRYA K.</h3>
+            <div class="player-rank">⚡ BEAST MODE</div>
+          </div>
+        </div>
+        <div class="xp-bar-section">
+          <div class="xp-labels">
+            <span>XP: 4,200 / 5,000</span>
+            <span>NEXT: TITAN</span>
+          </div>
+          <div class="xp-bar">
+            <div class="xp-fill" style="width:84%"></div>
+            <div class="xp-glow"></div>
+          </div>
+        </div>
+        <div class="achievements-grid">
+          <div class="achievement earned" title="30 Day Streak">🔥</div>
+          <div class="achievement earned" title="100kg Bench">💪</div>
+          <div class="achievement earned" title="5km Run">🏃</div>
+          <div class="achievement earned" title="First Transformation">⭐</div>
+          <div class="achievement" title="Locked">🔒</div>
+          <div class="achievement" title="Locked">🔒</div>
+        </div>
+      </div>
+
+      <!-- Leaderboard -->
+      <div class="leaderboard-panel">
+        <h4 class="lb-title">WEEKLY LEADERBOARD</h4>
+        <div class="lb-tabs">
+          <button class="lb-tab active" onclick="switchLb(this,'xp')">XP</button>
+          <button class="lb-tab" onclick="switchLb(this,'calories')">CALORIES</button>
+          <button class="lb-tab" onclick="switchLb(this,'streak')">STREAK</button>
+        </div>
+        <div class="lb-list" id="leaderboardList"></div>
+      </div>
+
+      <!-- Challenges -->
+      <div class="challenges-panel">
+        <h4 class="ch-title">ACTIVE CHALLENGES</h4>
+        <div class="challenge-card challenge-active">
+          <div class="ch-badge">VS</div>
+          <div class="ch-info">
+            <span class="ch-name">Burn Battle — Arjun vs You</span>
+            <span class="ch-desc">Who burns more calories this week?</span>
+            <div class="ch-progress">
+              <div class="ch-bar ch-you" style="width:62%">YOU 3,240</div>
+              <div class="ch-bar ch-opp" style="width:38%">HIM 1,990</div>
+            </div>
+          </div>
+        </div>
+        <div class="challenge-card">
+          <div class="ch-badge ch-green">★</div>
+          <div class="ch-info">
+            <span class="ch-name">30-Day Squat Challenge</span>
+            <span class="ch-desc">Day 18 / 30 — You're crushing it!</span>
+            <div class="progress-mini">
+              <div class="progress-fill-mini" style="width:60%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="challenge-card">
+          <div class="ch-badge ch-purple">🏆</div>
+          <div class="ch-info">
+            <span class="ch-name">Monthly Attendance King</span>
+            <span class="ch-desc">22/26 gym days this month</span>
+            <div class="progress-mini">
+              <div class="progress-fill-mini" style="width:85%"></div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-outline" style="margin-top:1rem;width:100%" onclick="openModal('challengeModal')">⚡ CHALLENGE A FRIEND</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOCIAL FEED ===== -->
+  <section class="social-section" id="social">
+    <div class="section-header">
+      <div class="section-tag">COMMUNITY</div>
+      <h2 class="section-title">TRANSFORMATION <span class="accent">FEED</span></h2>
+    </div>
+    <div class="social-feed">
+      <div class="feed-card">
+        <div class="feed-header">
+          <div class="feed-avatar">AK</div>
+          <div class="feed-user">
+            <strong>Aakash K.</strong>
+            <span>3 months transformation</span>
+          </div>
+          <div class="feed-xp">+250 XP</div>
+        </div>
+        <div class="before-after">
+          <div class="ba-panel ba-before"><span>BEFORE</span><div class="ba-stat">82 kg</div></div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-panel ba-after"><span>AFTER</span><div class="ba-stat">71 kg</div></div>
+        </div>
+        <div class="feed-footer">
+          <button class="feed-btn" onclick="likePost(this)">🔥 <span>124</span></button>
+          <button class="feed-btn">💬 32</button>
+        </div>
+      </div>
+
+      <div class="feed-card">
+        <div class="feed-header">
+          <div class="feed-avatar">PM</div>
+          <div class="feed-user">
+            <strong>Priya M.</strong>
+            <span>Personal Record</span>
+          </div>
+          <div class="feed-xp">+180 XP</div>
+        </div>
+        <div class="pr-card">
+          <span class="pr-icon">🏋️</span>
+          <span class="pr-text">Deadlift PR: <strong>90 kg</strong></span>
+          <span class="pr-badge">NEW RECORD</span>
+        </div>
+        <div class="feed-footer">
+          <button class="feed-btn" onclick="likePost(this)">🔥 <span>89</span></button>
+          <button class="feed-btn">💬 14</button>
+        </div>
+      </div>
+
+      <div class="feed-card">
+        <div class="feed-header">
+          <div class="feed-avatar">RS</div>
+          <div class="feed-user">
+            <strong>Rohit S.</strong>
+            <span>Streak Achievement</span>
+          </div>
+          <div class="feed-xp">+500 XP</div>
+        </div>
+        <div class="pr-card">
+          <span class="pr-icon">🔥</span>
+          <span class="pr-text">50-Day Attendance Streak!</span>
+          <span class="pr-badge pr-badge-gold">LEGEND</span>
+        </div>
+        <div class="feed-footer">
+          <button class="feed-btn" onclick="likePost(this)">🔥 <span>210</span></button>
+          <button class="feed-btn">💬 47</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="pricing-section" id="pricing">
+    <div class="section-header">
+      <div class="section-tag">CHOOSE YOUR TIER</div>
+      <h2 class="section-title">MEMBERSHIP <span class="accent">PLANS</span></h2>
+    </div>
+
+    <div class="pricing-toggle">
+      <span>MONTHLY</span>
+      <label class="toggle-switch">
+        <input type="checkbox" id="billingToggle" onchange="toggleBilling()"/>
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+      </label>
+      <span>ANNUAL <span class="save-badge">SAVE 30%</span></span>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="plan-card">
+        <div class="plan-header">
+          <span class="plan-icon">⬡</span>
+          <h3 class="plan-name">CORE</h3>
+          <div class="plan-price">
+            <span class="price-curr monthly-price">₹999</span>
+            <span class="price-curr annual-price" style="display:none">₹699</span>
+            <span class="price-period">/month</span>
+          </div>
+        </div>
+        <ul class="plan-features">
+          <li>✓ Face recognition entry</li>
+          <li>✓ Smart fitness profile</li>
+          <li>✓ Basic AI workout plans</li>
+          <li>✓ Slot booking</li>
+          <li>✓ Gamification (basic)</li>
+          <li class="disabled">✗ AI diet planner</li>
+          <li class="disabled">✗ Posture detection</li>
+          <li class="disabled">✗ IoT equipment sync</li>
+        </ul>
+        <button class="btn-outline plan-btn" onclick="openModal('signupModal')">GET STARTED</button>
+      </div>
+
+      <div class="plan-card plan-featured">
+        <div class="plan-badge">MOST POPULAR</div>
+        <div class="plan-header">
+          <span class="plan-icon">◈</span>
+          <h3 class="plan-name">ULTRA</h3>
+          <div class="plan-price">
+            <span class="price-curr monthly-price">₹1,999</span>
+            <span class="price-curr annual-price" style="display:none">₹1,399</span>
+            <span class="price-period">/month</span>
+          </div>
+        </div>
+        <ul class="plan-features">
+          <li>✓ Everything in Core</li>
+          <li>✓ AI diet planner (veg/non-veg)</li>
+          <li>✓ Mood-based workouts</li>
+          <li>✓ Posture detection AI</li>
+          <li>✓ Progress predictions</li>
+          <li>✓ IoT equipment sync</li>
+          <li>✓ WhatsApp reminders</li>
+          <li>✓ Full gamification</li>
+        </ul>
+        <button class="btn-primary plan-btn" onclick="openModal('signupModal')">JOIN ULTRA</button>
+      </div>
+
+      <div class="plan-card">
+        <div class="plan-header">
+          <span class="plan-icon">◉</span>
+          <h3 class="plan-name">TITAN</h3>
+          <div class="plan-price">
+            <span class="price-curr monthly-price">₹3,499</span>
+            <span class="price-curr annual-price" style="display:none">₹2,449</span>
+            <span class="price-period">/month</span>
+          </div>
+        </div>
+        <ul class="plan-features">
+          <li>✓ Everything in Ultra</li>
+          <li>✓ Personal AI trainer (dedicated)</li>
+          <li>✓ Family plan (up to 4)</li>
+          <li>✓ DNA-based fitness simulation</li>
+          <li>✓ Voice assistant</li>
+          <li>✓ Body scan via camera</li>
+          <li>✓ Priority support 24/7</li>
+          <li>✓ Free protein supplement monthly</li>
+        </ul>
+        <button class="btn-outline plan-btn" onclick="openModal('signupModal')">GO TITAN</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-icon">⬡</span>
+          <span class="logo-text">NEXA<span class="logo-accent">GYM</span></span>
+        </div>
+        <p>The world's most intelligent gym operating system. Built for those who don't settle for average.</p>
+        <div class="social-links">
+          <a href="#" class="soc-link">IG</a>
+          <a href="#" class="soc-link">TW</a>
+          <a href="#" class="soc-link">YT</a>
+          <a href="#" class="soc-link">LI</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>PLATFORM</h5>
+        <a href="#">Member Portal</a>
+        <a href="#">AI Trainer</a>
+        <a href="#">Equipment IoT</a>
+        <a href="#">Analytics</a>
+      </div>
+      <div class="footer-col">
+        <h5>COMPANY</h5>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press Kit</a>
+        <a href="#">Partners</a>
+      </div>
+      <div class="footer-col">
+        <h5>CONTACT</h5>
+        <a href="#">support@nexagym.ai</a>
+        <a href="#">+91 98765 43210</a>
+        <a href="#">Ahmedabad, Gujarat</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 NEXAGYM. ALL RIGHTS RESERVED.</span>
+      <span>BUILT FOR CHAMPIONS 🏆</span>
+    </div>
+  </footer>
+
+  <!-- ===== MODALS ===== -->
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal" onclick="closeModalOutside(event,'loginModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="modal-logo">⬡ NEXAGYM</div>
+      <h3 class="modal-title">WELCOME BACK</h3>
+      <div class="modal-form">
+        <div class="mform-group">
+          <label>EMAIL / MEMBER ID</label>
+          <input type="text" placeholder="dhairya@nexagym.ai" class="mform-input"/>
+        </div>
+        <div class="mform-group">
+          <label>PASSWORD</label>
+          <input type="password" placeholder="••••••••" class="mform-input"/>
+        </div>
+        <button class="btn-primary btn-full" onclick="simulateLogin()">LOGIN TO NEXAGYM</button>
+        <p class="modal-switch">Don't have an account? <a href="#" onclick="switchModal('loginModal','signupModal')">Join Now</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="modal-overlay" id="signupModal" onclick="closeModalOutside(event,'signupModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('signupModal')">✕</button>
+      <div class="modal-logo">⬡ NEXAGYM</div>
+      <h3 class="modal-title">BEGIN YOUR EVOLUTION</h3>
+      <div class="modal-form">
+        <div class="mform-row">
+          <div class="mform-group">
+            <label>FIRST NAME</label>
+            <input type="text" placeholder="Dhairya" class="mform-input"/>
+          </div>
+          <div class="mform-group">
+            <label>LAST NAME</label>
+            <input type="text" placeholder="Kotak" class="mform-input"/>
+          </div>
+        </div>
+        <div class="mform-group">
+          <label>EMAIL</label>
+          <input type="email" placeholder="you@nexagym.ai" class="mform-input"/>
+        </div>
+        <div class="mform-group">
+          <label>FITNESS GOAL</label>
+          <select class="mform-input">
+            <option>Fat Loss</option>
+            <option>Muscle Gain</option>
+            <option>Endurance</option>
+            <option>General Fitness</option>
+          </select>
+        </div>
+        <div class="mform-group">
+          <label>PLAN</label>
+          <select class="mform-input">
+            <option>Core — ₹999/mo</option>
+            <option selected>Ultra — ₹1,999/mo</option>
+            <option>Titan — ₹3,499/mo</option>
+          </select>
+        </div>
+        <button class="btn-primary btn-full" onclick="simulateSignup()">🚀 START MY TRANSFORMATION</button>
+        <p class="modal-switch">Already a member? <a href="#" onclick="switchModal('signupModal','loginModal')">Login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Challenge Modal -->
+  <div class="modal-overlay" id="challengeModal" onclick="closeModalOutside(event,'challengeModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('challengeModal')">✕</button>
+      <h3 class="modal-title">⚡ CHALLENGE A FRIEND</h3>
+      <div class="modal-form">
+        <div class="mform-group">
+          <label>FRIEND'S MEMBER ID</label>
+          <input type="text" placeholder="e.g. NEXA-4521" class="mform-input"/>
+        </div>
+        <div class="mform-group">
+          <label>CHALLENGE TYPE</label>
+          <select class="mform-input">
+            <option>Most Calories Burned (7 days)</option>
+            <option>Most Workouts Completed</option>
+            <option>Longest Streak</option>
+            <option>Most XP Earned</option>
+          </select>
+        </div>
+        <div class="mform-group">
+          <label>STAKE (Optional)</label>
+          <select class="mform-input">
+            <option>No Stake</option>
+            <option>Loser buys protein shake</option>
+            <option>Loser posts a workout video</option>
+          </select>
+        </div>
+        <button class="btn-primary btn-full" onclick="sendChallenge()">⚡ SEND CHALLENGE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
